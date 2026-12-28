@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title th:text="${company.id != null} ? 'Edit company' : 'Add a company'">Company</title>
+    <title th:text="#{${company.id != null ? 'Edit company' : 'Add a company'}}">Company</title>
 </head>
 <body>
 <main class="container" layout:fragment="content">
-    <h1 th:text="${company.id != null} ? 'Edit company' : 'Add a company'"></h1>
-    <form class="narrow" th:action="${company.id != null} ? @{/company/update} : @{/company/save}"
+    <h1 th:text="#{${company.id != null ? 'Edit company' : 'Add a company'}}"></h1>
+    <form class="narrow sheet" th:action="${company.id != null} ? @{/company/update} : @{/company/save}"
           method="post" th:object="${company}">
         <input type="hidden" th:field="*{id}"/>
         <div th:replace="~{fragments :: field('name', 'Name', 'text', true)}"></div>
         <div th:replace="~{fragments :: field('address', 'Address (optional)', 'text', false)}"></div>
         <div th:replace="~{fragments :: field('contactName', 'Contact name (optional)', 'text', false)}"></div>
         <div th:replace="~{fragments :: field('contactEmail', 'Contact email (optional)', 'email', false)}"></div>
-        <button class="btn btn-primary" type="submit">Save</button>
-        <a class="btn btn-default" th:href="@{/company/index}">Cancel</a>
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">[[#{'Save'}]]</button>
+            <a class="btn btn-default" th:href="@{/company/index}">[[#{'Cancel'}]]</a>
+        </div>
     </form>
 </main>
 </body>

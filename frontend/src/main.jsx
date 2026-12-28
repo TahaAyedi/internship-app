@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './theme.css';
 import './app.css';
 import App from './App.jsx';
 

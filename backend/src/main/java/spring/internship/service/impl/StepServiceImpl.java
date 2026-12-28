@@ -86,7 +86,7 @@ public class StepServiceImpl implements StepService {
 
     private void changeStatus(Step step, StepStatus next, Set<StepStatus> allowedFrom) {
         if (!allowedFrom.contains(step.getStatus())) {
-            throw new BusinessException("A step cannot go from " + step.getStatus() + " to " + next);
+            throw new BusinessException("This step has changed. Reload the page and try again");
         }
         step.setStatus(next);
     }

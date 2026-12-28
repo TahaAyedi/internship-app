@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 // Tous les appels HTTP passent par ce fichier
 const TOKEN_KEY = 'token';
 export const SESSION_EXPIRED = 'session-expired';
@@ -15,7 +17,7 @@ export async function api(path, { method = 'GET', body } = {}) {
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   }).catch(() => {
-    throw new Error('Cannot reach the server. Check your connection and try again.');
+    throw new Error(t('Cannot reach the server. Check your connection and try again.'));
   });
   const text = await response.text();
   let data = null;
@@ -27,7 +29,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   if (!response.ok) {
     // jeton expiré ou compte désactivé : App affiche de nouveau la page de connexion
     if (response.status === 401 && token) window.dispatchEvent(new Event(SESSION_EXPIRED));
-    const error = new Error(data?.message ?? 'The server is not responding. Try again in a moment.');
+    const error = new Error(data?.message ?? t('The server is not responding. Try again in a moment.'));
     error.status = response.status;
     error.fields = data?.fields ?? {};
     throw error;

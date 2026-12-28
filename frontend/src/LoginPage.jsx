@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import LanguageSwitch from './LanguageSwitch.jsx';
 import { login } from './api.js';
+import { t } from './i18n.js';
 
 export default function LoginPage({ onLogin, notice }) {
   const [error, setError] = useState('');
@@ -19,30 +21,32 @@ export default function LoginPage({ onLogin, notice }) {
   }
 
   return (
-    <div className="container" style={{ marginTop: 40 }}>
-      <div className="col-md-6 col-md-offset-3">
-        <div className="panel panel-default">
-          <div className="panel-heading">
-            <h1 className="panel-title">Teacher and student sign in</h1>
-          </div>
-          <div className="panel-body">
-            {notice && !error && <p role="status">{notice}</p>}
-            {error && <p className="text-danger" role="alert">{error}</p>}
-            <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label htmlFor="username">Username</label>
-                <input className="form-control" id="username" name="username" autoComplete="username" required />
-              </div>
-              <div className="form-group">
-                <label htmlFor="password">Password</label>
-                <input className="form-control" id="password" name="password" type="password"
-                  autoComplete="current-password" required />
-              </div>
-              <button className="btn btn-primary" disabled={sending}>Sign in</button>
-            </form>
-          </div>
+    <div className="sign-in">
+      <div className="sign-in-intro">
+        <div>
+          <p className="brand">{t('Internship follow-up')}</p>
+          <p>{t('Steps, meetings, observations and deliverables, shared by the student and the supervising teacher.')}</p>
         </div>
+        <div className="sign-in-art" />
       </div>
+      <main>
+        <LanguageSwitch />
+        <h1>{t('Teacher and student sign in')}</h1>
+        {notice && !error && <p className="alert alert-info" role="status">{notice}</p>}
+        {error && <p className="alert alert-danger" role="alert">{error}</p>}
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="username">{t('Username')}</label>
+            <input className="form-control" id="username" name="username" autoComplete="username" required />
+          </div>
+          <div className="form-group">
+            <label htmlFor="password">{t('Password')}</label>
+            <input className="form-control" id="password" name="password" type="password"
+              autoComplete="current-password" required />
+          </div>
+          <button className="btn btn-primary" disabled={sending}>{t('Sign in')}</button>
+        </form>
+      </main>
     </div>
   );
 }

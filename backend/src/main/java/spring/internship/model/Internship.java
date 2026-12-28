@@ -1,6 +1,7 @@
 package spring.internship.model;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -124,6 +125,13 @@ public class Internship {
 
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
+    }
+
+    // part du temps écoulé entre le début et la fin, de 0 à 100 %
+    public long getElapsedPercent() {
+        long total = ChronoUnit.DAYS.between(startDate, endDate);
+        long elapsed = ChronoUnit.DAYS.between(startDate, LocalDate.now());
+        return total <= 0 ? 0 : Math.max(0, Math.min(100, elapsed * 100 / total));
     }
 
     public InternshipStatus getStatus() {

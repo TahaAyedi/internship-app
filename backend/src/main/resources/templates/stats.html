@@ -1,41 +1,57 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title>Statistics</title>
+    <title th:text="#{'Statistics'}">Statistics</title>
 </head>
 <body>
 <main class="container" layout:fragment="content">
-    <h1>Statistics</h1>
-    <p>Average progress of all internships: <strong th:text="${averageProgress + ' %'}"></strong></p>
-    <div class="row">
-        <div class="col-md-4">
+    <h1>[[#{'Statistics'}]]</h1>
+    <div class="stats" th:with="total=${#aggregates.sum(byStatus.values())}">
+        <section class="average">
+            <p>[[#{'Average progress of all internships'}]]</p>
+            <strong th:text="${averageProgress + ' %'}"></strong>
+            <div class="bar" aria-hidden="true" th:style="${'--share:' + averageProgress + '%'}"></div>
+        </section>
+        <div class="sheet">
             <table class="table">
-                <caption>Internships by status</caption>
-                <thead><tr><th>Status</th><th>Internships</th></tr></thead>
+                <caption>[[#{'By status'}]]</caption>
+                <thead><tr><th>[[#{'Status'}]]</th><th colspan="2">[[#{'Internships'}]]</th></tr></thead>
                 <tbody>
-                <tr th:each="e : ${byStatus}"><td th:text="${e.key.label}"></td><td th:text="${e.value}"></td></tr>
+                <tr th:each="e : ${byStatus}">
+                    <td th:text="#{${e.key.label}}"></td>
+                    <td><div class="bar" aria-hidden="true" th:style="${'--share:' + (total == 0 ? 0 : e.value * 100 / total) + '%'}"></div></td>
+                    <td th:text="${e.value}"></td>
+                </tr>
                 </tbody>
             </table>
         </div>
-        <div class="col-md-4">
+        <div class="sheet">
             <table class="table">
-                <caption>Internships by company</caption>
-                <thead><tr><th>Company</th><th>Internships</th></tr></thead>
+                <caption>[[#{'By company'}]]</caption>
+                <thead><tr><th>[[#{'Company'}]]</th><th colspan="2">[[#{'Internships'}]]</th></tr></thead>
                 <tbody>
-                <tr th:each="e : ${byCompany}"><td th:text="${e.key}"></td><td th:text="${e.value}"></td></tr>
-                <tr th:if="${byCompany.isEmpty()}"><td colspan="2">No internships yet.</td></tr>
+                <tr th:each="e : ${byCompany}">
+                    <td th:text="${e.key}"></td>
+                    <td><div class="bar" aria-hidden="true" th:style="${'--share:' + (total == 0 ? 0 : e.value * 100 / total) + '%'}"></div></td>
+                    <td th:text="${e.value}"></td>
+                </tr>
+                <tr th:if="${byCompany.isEmpty()}"><td colspan="3">[[#{'No internships yet.'}]]</td></tr>
                 </tbody>
             </table>
         </div>
-        <div class="col-md-4">
+        <div class="sheet">
             <table class="table">
-                <caption>Internships by teacher</caption>
-                <thead><tr><th>Teacher</th><th>Internships</th></tr></thead>
+                <caption>[[#{'By teacher'}]]</caption>
+                <thead><tr><th>[[#{'Teacher'}]]</th><th colspan="2">[[#{'Internships'}]]</th></tr></thead>
                 <tbody>
-                <tr th:each="e : ${byTeacher}"><td th:text="${e.key}"></td><td th:text="${e.value}"></td></tr>
-                <tr th:if="${byTeacher.isEmpty()}"><td colspan="2">No internships yet.</td></tr>
+                <tr th:each="e : ${byTeacher}">
+                    <td th:text="${e.key}"></td>
+                    <td><div class="bar" aria-hidden="true" th:style="${'--share:' + (total == 0 ? 0 : e.value * 100 / total) + '%'}"></div></td>
+                    <td th:text="${e.value}"></td>
+                </tr>
+                <tr th:if="${byTeacher.isEmpty()}"><td colspan="3">[[#{'No internships yet.'}]]</td></tr>
                 </tbody>
             </table>
         </div>
