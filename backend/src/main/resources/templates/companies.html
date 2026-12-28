@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Companies</title>
+</head>
+<body>
+<main class="container" layout:fragment="content">
+    <h1>Companies <a class="btn btn-primary" th:href="@{form}">Add a company</a></h1>
+    <form th:replace="~{fragments :: search('Name')}"></form>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr><th>Name</th><th>Address</th><th>Contact</th><th>Contact email</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${companies.content}">
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.address}"></td>
+                <td th:text="${c.contactName}"></td>
+                <td th:text="${c.contactEmail}"></td>
+                <td th:replace="~{fragments :: actions(${c.id}, ${c.name}, ${'Delete ' + c.name + '?'})}"></td>
+            </tr>
+            <tr th:if="${companies.empty}"><td colspan="5">No companies found.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{fragments :: pagination(${companies})}"></nav>
+</main>
+</body>
+</html>

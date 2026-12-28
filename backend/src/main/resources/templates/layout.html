@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">Internships</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <ul class="nav navbar-nav">
+                <li><a th:href="@{/home}">Home</a></li>
+                <li><a th:href="@{/student/index}">Students</a></li>
+                <li><a th:href="@{/teacher/index}">Teachers</a></li>
+                <li><a th:href="@{/company/index}">Companies</a></li>
+                <li><a th:href="@{/internship/index}">Internships</a></li>
+                <li><a th:href="@{/stats}">Statistics</a></li>
+            </ul>
+            <form class="navbar-form navbar-right" th:action="@{/logout}" method="post">
+                <button class="btn btn-default" type="submit">Log out</button>
+            </form>
+        </div>
+    </nav>
+</header>
+<div class="container">
+    <p class="alert alert-success" role="status" th:if="${message}" th:text="${message}"></p>
+    <p class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></p>
+</div>
+<main class="container" layout:fragment="content"></main>
+</body>
+</html>

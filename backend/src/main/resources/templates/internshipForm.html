@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="${internship.id != null} ? 'Edit internship' : 'Add an internship'">Internship</title>
+</head>
+<body>
+<main class="container" layout:fragment="content">
+    <h1 th:text="${internship.id != null} ? 'Edit internship' : 'Add an internship'"></h1>
+    <form class="narrow" th:action="${internship.id != null} ? @{/internship/update} : @{/internship/save}"
+          method="post" th:object="${internship}">
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- l'étudiant est choisi à la création, puis ne change plus -->
+        <div class="form-group" th:if="${internship.id == null}">
+            <label for="student">Student</label>
+            <select class="form-control" th:field="*{student}" required>
+                <option value="">Choose a student</option>
+                <option th:each="s : ${students}" th:value="${s.id}"
+                        th:text="${s.fullName + ' (' + s.studentNumber + ')'}"></option>
+            </select>
+            <span class="help-block">Only students without an internship are listed.</span>
+            <span class="red" th:errors="*{student}"></span>
+        </div>
+        <div class="form-group" th:if="${internship.id != null}">
+            <strong>Student</strong>
+            <p class="form-control-static" th:text="${internship.student?.fullName}"></p>
+            <input type="hidden" name="student" th:value="${internship.student?.id}"/>
+            <span class="red" th:errors="*{student}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="teacher">Supervising teacher</label>
+            <select class="form-control" th:field="*{teacher}" required>
+                <option value="">Choose a teacher</option>
+                <option th:each="t : ${teachers}" th:value="${t.id}" th:text="${t.fullName}"></option>
+            </select>
+            <span class="red" th:errors="*{teacher}"></span>
+        </div>
+        <div class="form-group">
+            <label for="company">Company</label>
+            <select class="form-control" th:field="*{company}" required>
+                <option value="">Choose a company</option>
+                <option th:each="c : ${companies}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+            <span class="red" th:errors="*{company}"></span>
+        </div>
+        <div th:replace="~{fragments :: field('subject', 'Subject', 'text', true)}"></div>
+        <div th:replace="~{fragments :: field('startDate', 'Start date', 'date', true)}"></div>
+        <div th:replace="~{fragments :: field('endDate', 'End date', 'date', true)}"></div>
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select class="form-control" th:field="*{status}" required>
+                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
+            </select>
+            <span class="red" th:errors="*{status}"></span>
+        </div>
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-default" th:href="@{/internship/index}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

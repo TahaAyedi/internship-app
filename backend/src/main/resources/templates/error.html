@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${status == 404} ? 'Page not found' : 'Something went wrong'">Error</h1>
+    <p th:if="${detail}" th:text="${detail}"></p>
+    <p><a th:href="@{/home}">Back to home</a></p>
+</div>
+</body>
+</html>

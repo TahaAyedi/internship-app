@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Internships</title>
+</head>
+<body>
+<main class="container" layout:fragment="content">
+    <h1>Internships <a class="btn btn-primary" th:href="@{form}">Add an internship</a></h1>
+    <form th:replace="~{fragments :: search('Subject')}"></form>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Subject</th><th>Student</th><th>Teacher</th><th>Company</th>
+                <th>Start</th><th>End</th><th>Status</th><th>Progress</th><th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${internships.content}">
+                <td th:text="${i.subject}"></td>
+                <td th:text="${i.student.fullName}"></td>
+                <td th:text="${i.teacher.fullName}"></td>
+                <td th:text="${i.company.name}"></td>
+                <td class="nowrap" th:text="${i.startDate}"></td>
+                <td class="nowrap" th:text="${i.endDate}"></td>
+                <td class="nowrap" th:text="${i.status.label}"></td>
+                <td th:text="${progress[i.id] + ' %'}"></td>
+                <td th:replace="~{fragments :: actions(${i.id}, ${i.subject},
+                    ${'Delete this internship with its steps, meetings, observations and deliverables?'})}"></td>
+            </tr>
+            <tr th:if="${internships.empty}"><td colspan="9">No internships found.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:replace="~{fragments :: pagination(${internships})}"></nav>
+</main>
+</body>
+</html>

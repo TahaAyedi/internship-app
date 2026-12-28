@@ -1,0 +1,47 @@
+.top-bar {
+  display: flex;
+}
+
+.top-bar .navbar-text {
+  margin-left: 0;
+}
+
+.top-bar .btn {
+  margin-left: auto;
+}
+
+.section {
+  margin-top: 40px;
+}
+
+.item {
+  padding: 12px 0;
+  border-top: 1px solid #ddd;
+}
+
+.item p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+/* garder les retours à la ligne saisis par l'utilisateur */
+.user-text {
+  white-space: pre-line;
+}
+
+.actions {
+  margin-top: 8px;
+}
+
+.actions .btn {
+  margin-right: 6px;
+}
+
+.entity-form {
+  max-width: 500px;
+  margin: 12px 0;
+}
+
+.progress {
+  max-width: 500px;
+}

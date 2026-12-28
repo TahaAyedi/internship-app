@@ -1,0 +1,33 @@
+.red {
+    color: #a94442;
+}
+
+.spacer {
+    margin-top: 40px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+h1 .btn {
+    margin-left: 10px;
+}
+
+form.narrow {
+    max-width: 500px;
+    margin-bottom: 40px;
+}
+
+.table-responsive {
+    margin-top: 20px;
+}
+
+.nowrap,
+.actions {
+    white-space: nowrap;
+}
+
+.actions form {
+    display: inline;
+}
