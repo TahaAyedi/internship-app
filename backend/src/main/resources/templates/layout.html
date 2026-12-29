@@ -1,35 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">Internships</title>
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE" th:text="#{'Internships'}">Internships</title>
     <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
     <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
-<body>
-<header>
-    <nav class="navbar navbar-default">
-        <div class="container">
-            <ul class="nav navbar-nav">
-                <li><a th:href="@{/home}">Home</a></li>
-                <li><a th:href="@{/student/index}">Students</a></li>
-                <li><a th:href="@{/teacher/index}">Teachers</a></li>
-                <li><a th:href="@{/company/index}">Companies</a></li>
-                <li><a th:href="@{/internship/index}">Internships</a></li>
-                <li><a th:href="@{/stats}">Statistics</a></li>
-            </ul>
-            <form class="navbar-form navbar-right" th:action="@{/logout}" method="post">
-                <button class="btn btn-default" type="submit">Log out</button>
-            </form>
-        </div>
-    </nav>
+<body class="shell">
+<header class="side">
+    <a class="brand" th:href="@{/home}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#brand}"></use></svg><span>[[#{'Internship follow-up'}]]</span></a>
+    <button class="menu-button" type="button" popovertarget="menu">[[#{'Menu'}]]</button>
+    <div class="menu" id="menu" popover="auto">
+        <nav th:aria-label="#{'Main'}">
+            <a class="menu-item" th:href="@{/home}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#home}"></use></svg>[[#{'Home'}]]</a>
+            <a class="menu-item" th:href="@{/student/index}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#student}"></use></svg>[[#{'Students'}]]</a>
+            <a class="menu-item" th:href="@{/teacher/index}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#teacher}"></use></svg>[[#{'Teachers'}]]</a>
+            <a class="menu-item" th:href="@{/company/index}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#company}"></use></svg>[[#{'Companies'}]]</a>
+            <a class="menu-item" th:href="@{/internship/index}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#internship}"></use></svg>[[#{'Internships'}]]</a>
+            <a class="menu-item" th:href="@{/stats}"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#stats}"></use></svg>[[#{'Statistics'}]]</a>
+        </nav>
+    </div>
+    <script>
+        // rubrique ouverte : /student/index et /student/form -> "Students"
+        document.querySelectorAll('.menu nav a').forEach(function (a) {
+            if (a.pathname.replace(/\/index$/, '') === location.pathname.replace(/\/(index|form|edit|save|update)$/, '')) {
+                a.setAttribute('aria-current', 'page');
+            }
+        });
+    </script>
 </header>
-<div class="container">
-    <p class="alert alert-success" role="status" th:if="${message}" th:text="${message}"></p>
-    <p class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></p>
+<div class="content">
+<div class="topbar">
+    <div th:replace="~{fragments :: language}"></div>
+    <div class="person profile">
+        <span class="avatar" aria-hidden="true" th:text="${#strings.substring(currentUser, 0, 1)}"></span>
+        <div><strong th:text="${currentUser}"></strong> <small>[[#{'Administrator'}]]</small></div>
+    </div>
+    <form th:action="@{/logout}" method="post">
+        <button class="btn btn-default btn-sm" type="submit"><svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#logout}"></use></svg><span>[[#{'Sign out'}]]</span></button>
+    </form>
 </div>
-<main class="container" layout:fragment="content"></main>
+<div class="page">
+    <p class="alert alert-success" role="status" th:if="${message}" th:text="#{${message}}"></p>
+    <p class="alert alert-danger" role="alert" th:if="${error}" th:text="#{${error}}"></p>
+    <main class="container" layout:fragment="content"></main>
+</div>
+</div>
 </body>
 </html>

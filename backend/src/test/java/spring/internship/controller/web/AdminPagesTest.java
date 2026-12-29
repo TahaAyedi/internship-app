@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -22,11 +23,13 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.servlet.http.Cookie;
 import spring.internship.model.Internship;
 import spring.internship.model.Student;
 import spring.internship.service.InternshipService;
@@ -70,7 +73,7 @@ class AdminPagesTest {
 
     @ParameterizedTest
     @CsvSource({"/student/index,Amine Trabelsi", "/teacher/index,Leila Mansour", "/company/index,Demo Software",
-            "/internship/index,33 %", "/stats,16 %"})
+            "/internship/index,33 %", "/stats,16 %", "/home,Inventory tracking web application"})
     void listsShowTheData(String url, String expected) throws Exception {
         mvc.perform(get(url)).andExpect(status().isOk()).andExpect(content().string(containsString(expected)));
     }
@@ -213,5 +216,20 @@ class AdminPagesTest {
         mvc.perform(post("/company/save").with(csrf()).param("name", "<script>alert(1)</script>"))
                 .andExpect(redirectedUrl("/company/index"));
         mvc.perform(get("/company/index")).andExpect(content().string(not(containsString("<script>alert(1)"))));
+    }
+
+    @Test
+    void pagesAndErrorsAreTranslated() throws Exception {
+        Cookie french = new Cookie("lang", "fr");
+        mvc.perform(get("/student/index").cookie(french))
+                .andExpect(content().string(containsString("<html lang=\"fr\"")))
+                .andExpect(content().string(containsString("Ajouter un étudiant")))
+                .andExpect(content().string(containsString("Supprimer Amine Trabelsi et son compte de connexion ?")));
+        mvc.perform(internshipForm("/internship/save", internship1().getStudent()).cookie(french))
+                .andExpect(content().string(containsString("Cet étudiant a déjà un stage")));
+        mvc.perform(post("/api/auth/login").cookie(french).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"username\":\"teacher1\",\"password\":\"wrong\"}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.message").value("Nom d’utilisateur ou mot de passe incorrect"));
     }
 }

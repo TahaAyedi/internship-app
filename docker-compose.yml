@@ -31,7 +31,7 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       DEMO_PASSWORD: ${DEMO_PASSWORD}
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -39,7 +39,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "127.0.0.1:3000:80"
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:80"
     depends_on:
       - backend
 

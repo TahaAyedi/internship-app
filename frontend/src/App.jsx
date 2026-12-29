@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { api, hasToken, logout, SESSION_EXPIRED } from './api.js';
 import InternshipList from './InternshipList.jsx';
 import InternshipPage from './InternshipPage.jsx';
+import Loading from './Loading.jsx';
 import LoginPage from './LoginPage.jsx';
+import Sidebar from './Sidebar.jsx';
+import Topbar from './Topbar.jsx';
+import { t } from './i18n.js';
 
 // #/internships/5 -> "5" : le bouton Précédent et le rechargement fonctionnent
 const selectedId = () => window.location.hash.match(/^#\/internships\/(\d+)$/)?.[1];
@@ -52,30 +56,28 @@ export default function App() {
     setUser(null);
   }
 
-  if (loading) return <p className="container">Loading…</p>;
+  if (loading) return <main className="page"><Loading /></main>;
   if (!user) {
-    return <LoginPage onLogin={handleLogin} notice={expired ? 'Your session has ended. Sign in again.' : loadError} />;
+    return <LoginPage onLogin={handleLogin} notice={expired ? t('Your session has ended. Sign in again.') : loadError} />;
   }
 
   const isTeacher = user.roles.includes('TEACHER');
   return (
-    <>
-      <nav className="navbar navbar-default">
-        <div className="container top-bar">
-          <span className="navbar-text">Signed in as {user.username}</span>
-          <button className="btn btn-default navbar-btn" onClick={handleLogout}>Log out</button>
-        </div>
-      </nav>
-      <main className="container">
-        {isTeacher && !internshipId && <InternshipList />}
-        {isTeacher && internshipId && (
-          <>
-            <p><a href="#/">Back to my students</a></p>
-            <InternshipPage key={internshipId} path={`/internships/${internshipId}`} isTeacher />
-          </>
-        )}
-        {!isTeacher && <InternshipPage path="/internships/me" isTeacher={false} />}
-      </main>
-    </>
+    <div className="shell">
+      <Sidebar isTeacher={isTeacher} showSections={!isTeacher || Boolean(internshipId)} />
+      <div className="content">
+        <Topbar user={user} isTeacher={isTeacher} onLogout={handleLogout} />
+        <main className="page">
+          {isTeacher && !internshipId && <InternshipList />}
+          {isTeacher && internshipId && (
+            <>
+              <p className="back"><a href="#/">{t('Back to my students')}</a></p>
+              <InternshipPage key={internshipId} path={`/internships/${internshipId}`} isTeacher />
+            </>
+          )}
+          {!isTeacher && <InternshipPage path="/internships/me" isTeacher={false} />}
+        </main>
+      </div>
+    </div>
   );
 }

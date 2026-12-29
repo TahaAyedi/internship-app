@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8"/>
-    <title>Error</title>
+    <title th:text="#{'Error'}">Error</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
-<div class="container">
-    <h1 th:text="${status == 404} ? 'Page not found' : 'Something went wrong'">Error</h1>
-    <p th:if="${detail}" th:text="${detail}"></p>
-    <p><a th:href="@{/home}">Back to home</a></p>
-</div>
+<main class="container notice">
+    <h1 th:text="#{${status == 404 ? 'Page not found' : 'Something went wrong'}}">Error</h1>
+    <p th:if="${detail}" th:text="#{${detail}}"></p>
+    <p><a th:href="@{/home}">[[#{'Back to home'}]]</a></p>
+</main>
 </body>
 </html>

@@ -3,6 +3,7 @@ import { api } from './api.js';
 import { formatDateTime } from './format.js';
 import Section from './Section.jsx';
 import { useLoad } from './useLoad.js';
+import { t } from './i18n.js';
 
 const TYPES = [
   { value: 'OBSERVATION', label: 'Observation' },
@@ -17,7 +18,7 @@ export default function Observations({ internshipId, isTeacher }) {
   const path = `/internships/${internshipId}/observations`;
   const list = useLoad(path);
   return (
-    <Section title="Observations and recommendations" list={list} empty="No observations yet."
+    <Section id="observation" title="Observations and recommendations" list={list} empty="No observations yet."
       form={isTeacher && (
         <AddForm label="Add an observation" fields={FIELDS}
           onAdd={async (values) => {
@@ -29,8 +30,8 @@ export default function Observations({ internshipId, isTeacher }) {
     >
       {(o) => (
         <div className="item" key={o.id}>
-          <p>
-            <strong>{TYPES.find((t) => t.value === o.type).label}</strong>{' '}
+          <p className="item-head">
+            <strong>{t(TYPES.find((type) => type.value === o.type).label)}</strong>{' '}
             <span className="text-muted">{formatDateTime(o.createdAt)}</span>
           </p>
           <p className="user-text">{o.content}</p>

@@ -1,36 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Administrator sign in</title>
+    <title th:text="#{'Administrator sign in'}">Administrator sign in</title>
     <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
     <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 <body>
-<div class="container">
-    <div class="col-md-6 col-md-offset-3 spacer">
-        <div class="panel panel-default">
-            <div class="panel-heading"><h1 class="panel-title">Administrator sign in</h1></div>
-            <div class="panel-body">
-                <p class="red" role="alert" th:if="${param.error}">Incorrect username or password.</p>
-                <p th:if="${param.logout}">You are signed out.</p>
-                <form th:action="@{/login}" method="post">
-                    <div class="form-group">
-                        <label for="username">Username</label>
-                        <input class="form-control" type="text" id="username" name="username"
-                               autocomplete="username" required autofocus/>
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input class="form-control" type="password" id="password" name="password"
-                               autocomplete="current-password" required/>
-                    </div>
-                    <button class="btn btn-primary" type="submit">Sign in</button>
-                </form>
-            </div>
+<div class="sign-in">
+    <div class="sign-in-intro">
+        <div>
+            <p class="brand">[[#{'Internship follow-up'}]]</p>
+            <p>[[#{'Manage students, teachers, companies and their internships.'}]]</p>
         </div>
+        <div class="sign-in-art"></div>
     </div>
+    <main>
+        <div th:replace="~{fragments :: language}"></div>
+        <h1>[[#{'Administrator sign in'}]]</h1>
+        <p class="alert alert-danger" role="alert" th:if="${param.error}">[[#{'Incorrect username or password.'}]]</p>
+        <p class="alert alert-info" role="status" th:if="${param.logout}">[[#{'You are signed out.'}]]</p>
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">[[#{'Username'}]]</label>
+                <input class="form-control" type="text" id="username" name="username"
+                       autocomplete="username" required autofocus/>
+            </div>
+            <div class="form-group">
+                <label for="password">[[#{'Password'}]]</label>
+                <input class="form-control" type="password" id="password" name="password"
+                       autocomplete="current-password" required/>
+            </div>
+            <button class="btn btn-primary" type="submit">[[#{'Sign in'}]]</button>
+        </form>
+    </main>
 </div>
 </body>
 </html>

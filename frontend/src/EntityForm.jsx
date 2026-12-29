@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { t } from './i18n.js';
 
 const DEFAULT_ACTIONS = [{ value: 'save', label: 'Save', className: 'btn-primary' }];
 
@@ -41,11 +42,11 @@ export default function EntityForm({ fields, initial = {}, actions = DEFAULT_ACT
         };
         return (
           <div className="form-group" key={name}>
-            <label htmlFor={props.id}>{required ? label : `${label} (optional)`}</label>
+            <label htmlFor={props.id}>{required ? t(label) : t('{0} (optional)', t(label))}</label>
             {type === 'textarea' && <textarea rows="3" {...props} />}
             {type === 'select' && (
               <select {...props}>
-                {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                {options.map((o) => <option key={o.value} value={o.value}>{t(o.label)}</option>)}
               </select>
             )}
             {type !== 'textarea' && type !== 'select' && <input type={type} {...props} />}
@@ -55,9 +56,9 @@ export default function EntityForm({ fields, initial = {}, actions = DEFAULT_ACT
       })}
       <div className="actions">
         {actions.map((a) => (
-          <button key={a.value} value={a.value} className={`btn ${a.className}`} disabled={sending}>{a.label}</button>
+          <button key={a.value} value={a.value} className={`btn ${a.className}`} disabled={sending}>{t(a.label)}</button>
         ))}
-        <button type="button" className="btn btn-default" onClick={onCancel} disabled={sending}>Cancel</button>
+        <button type="button" className="btn btn-default" onClick={onCancel} disabled={sending}>{t('Cancel')}</button>
       </div>
     </form>
   );

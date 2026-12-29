@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title th:text="${teacher.id != null} ? 'Edit teacher' : 'Add a teacher'">Teacher</title>
+    <title th:text="#{${teacher.id != null ? 'Edit teacher' : 'Add a teacher'}}">Teacher</title>
 </head>
 <body>
 <main class="container" layout:fragment="content">
-    <h1 th:text="${teacher.id != null} ? 'Edit teacher' : 'Add a teacher'"></h1>
-    <form class="narrow" th:action="${teacher.id != null} ? @{/teacher/update} : @{/teacher/save}"
+    <h1 th:text="#{${teacher.id != null ? 'Edit teacher' : 'Add a teacher'}}"></h1>
+    <form class="narrow sheet" th:action="${teacher.id != null} ? @{/teacher/update} : @{/teacher/save}"
           method="post" th:object="${teacher}">
         <input type="hidden" th:field="*{id}"/>
         <div th:replace="~{fragments :: field('firstName', 'First name', 'text', true)}"></div>
@@ -18,8 +18,10 @@
         <th:block th:if="${teacher.id == null}">
             <fieldset th:replace="~{fragments :: account}"></fieldset>
         </th:block>
-        <button class="btn btn-primary" type="submit">Save</button>
-        <a class="btn btn-default" th:href="@{/teacher/index}">Cancel</a>
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">[[#{'Save'}]]</button>
+            <a class="btn btn-default" th:href="@{/teacher/index}">[[#{'Cancel'}]]</a>
+        </div>
     </form>
 </main>
 </body>

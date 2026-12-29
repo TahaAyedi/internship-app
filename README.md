@@ -14,9 +14,15 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
+If port 8080 or 3000 is already in use on your PC, change `BACKEND_PORT` or `FRONTEND_PORT` in `.env` and open the app on that port instead.
+
 The database is filled with demo data the first time. Accounts: `admin`, `teacher1`, `teacher2`, `student1`, `student2`, `student3` (no internship yet). They all use `DEMO_PASSWORD` from `.env`.
 
 To start again with an empty database, which **deletes all its data**: `docker compose down -v`.
+
+## Languages
+
+The pages are in English or French. The choice is kept in the `lang` cookie, shared by both apps. The English text is the translation key: add French texts to `backend/src/main/resources/messages_fr.properties` and `frontend/src/fr.js`.
 
 ## Develop
 

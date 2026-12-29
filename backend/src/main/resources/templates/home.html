@@ -1,16 +1,66 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
+<html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title>Home</title>
+    <title th:text="#{'Home'}">Home</title>
 </head>
 <body>
 <main class="container" layout:fragment="content">
-    <h1>Administration</h1>
-    <p>Signed in as <strong th:text="${username}"></strong>.</p>
-    <p>To start an internship, add the student, the teacher and the company first, then
-        <a th:href="@{/internship/form}">add the internship</a>.</p>
+    <h1>[[#{'Administration'}]]</h1>
+    <div class="home">
+        <section class="average">
+            <p>[[#{'Average progress of all internships'}]]</p>
+            <strong th:text="${averageProgress + ' %'}"></strong>
+            <div class="bar" aria-hidden="true" th:style="${'--share:' + averageProgress + '%'}"></div>
+        </section>
+        <ul class="counts">
+            <li class="sheet">
+                <a class="count" th:href="@{/student/index}">
+                    <span><strong th:text="${students}"></strong> [[#{'Students'}]]</span>
+                    <svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#student}"></use></svg>
+                </a>
+                <a class="btn btn-default btn-sm" th:href="@{/student/form}">[[#{'Add a student'}]]</a>
+            </li>
+            <li class="sheet">
+                <a class="count" th:href="@{/teacher/index}">
+                    <span><strong th:text="${teachers}"></strong> [[#{'Teachers'}]]</span>
+                    <svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#teacher}"></use></svg>
+                </a>
+                <a class="btn btn-default btn-sm" th:href="@{/teacher/form}">[[#{'Add a teacher'}]]</a>
+            </li>
+            <li class="sheet">
+                <a class="count" th:href="@{/company/index}">
+                    <span><strong th:text="${companies}"></strong> [[#{'Companies'}]]</span>
+                    <svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#company}"></use></svg>
+                </a>
+                <a class="btn btn-default btn-sm" th:href="@{/company/form}">[[#{'Add a company'}]]</a>
+            </li>
+            <li class="sheet">
+                <a class="count" th:href="@{/internship/index}">
+                    <span><strong th:text="${total}"></strong> [[#{'Internships'}]]</span>
+                    <svg class="icon" aria-hidden="true"><use th:href="@{/css/icons.svg#internship}"></use></svg>
+                </a>
+                <a class="btn btn-default btn-sm" th:href="@{/internship/form}">[[#{'Add an internship'}]]</a>
+            </li>
+        </ul>
+    </div>
+    <section class="home-list">
+        <h2>[[#{'Internships'}]]</h2>
+        <p class="text-muted" th:if="${internships.empty}">[[#{'No internships yet. Add the student, the teacher and the company first, then the internship.'}]]</p>
+        <ul class="sheet" th:unless="${internships.empty}">
+            <li th:each="i : ${internships.content}">
+                <div class="person">
+                    <span th:replace="~{fragments :: avatar(${i.student})}"></span>
+                    <span><strong th:text="${i.subject}"></strong>
+                        <small th:text="${i.student.fullName + ', ' + i.company.name}"></small></span>
+                </div>
+                <div th:replace="~{fragments :: track(${progress[i.id]}, ${i.elapsedPercent})}"></div>
+                <span class="status" th:classappend="${'status-' + i.status}" th:text="#{${i.status.label}}"></span>
+            </li>
+        </ul>
+        <p class="legend-note" th:unless="${internships.empty}">[[#{'Blue bar: steps validated. Orange mark: time elapsed between the start and end dates.'}]]</p>
+    </section>
 </main>
 </body>
 </html>

@@ -3,9 +3,10 @@ import AddForm from './AddForm.jsx';
 import { api } from './api.js';
 import DeleteButton from './DeleteButton.jsx';
 import EntityForm from './EntityForm.jsx';
-import { formatDateTime } from './format.js';
+import { formatDateTime, LOCALE } from './format.js';
 import Section from './Section.jsx';
 import { useLoad } from './useLoad.js';
+import { t } from './i18n.js';
 
 const FIELDS = [
   { name: 'dateTime', label: 'Date and time', type: 'datetime-local', required: true },
@@ -16,7 +17,7 @@ const FIELDS = [
 export default function Meetings({ internshipId, isTeacher }) {
   const list = useLoad(`/internships/${internshipId}/meetings`);
   return (
-    <Section title="Meetings" list={list} empty="No meetings yet."
+    <Section id="meeting" title="Meetings" list={list} empty="No meetings yet."
       form={isTeacher && (
         <AddForm label="Add a meeting" fields={FIELDS}
           onAdd={async (values) => {
@@ -34,6 +35,8 @@ export default function Meetings({ internshipId, isTeacher }) {
 function Meeting({ meeting, isTeacher, onChange }) {
   const [editing, setEditing] = useState(false);
   const when = formatDateTime(meeting.dateTime);
+  const date = new Date(meeting.dateTime);
+  const name = t('meeting of {0}', when);
 
   if (editing) {
     return (
@@ -51,18 +54,24 @@ function Meeting({ meeting, isTeacher, onChange }) {
     );
   }
   return (
-    <div className="item">
-      <p><strong>{when}</strong>{meeting.location && `, ${meeting.location}`}</p>
-      {meeting.notes && <p className="user-text">{meeting.notes}</p>}
-      {isTeacher && (
-        <div className="actions">
-          <button className="btn btn-default btn-sm" onClick={() => setEditing(true)}
-            aria-label={`Edit meeting of ${when}`}>
-            Edit
-          </button>
-          <DeleteButton path={`/meetings/${meeting.id}`} name={`meeting of ${when}`} onDeleted={onChange} />
-        </div>
-      )}
+    <div className="item meeting">
+      <div className="day" aria-hidden="true">
+        <strong>{date.getDate()}</strong>
+        {date.toLocaleDateString(LOCALE, { month: 'short' })}
+      </div>
+      <div>
+        <p className="item-head"><strong>{when}</strong>{meeting.location && <span>{meeting.location}</span>}</p>
+        {meeting.notes && <p className="user-text">{meeting.notes}</p>}
+        {isTeacher && (
+          <div className="actions">
+            <button className="btn btn-default btn-sm" onClick={() => setEditing(true)}
+              aria-label={t('Edit {0}', name)}>
+              {t('Edit')}
+            </button>
+            <DeleteButton path={`/meetings/${meeting.id}`} name={name} onDeleted={onChange} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
